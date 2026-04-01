@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Grid Layout</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+    display:grid;
+    grid-template-areas:
+    "header header"
+    "nav nav"
+    "aside main"
+    "footer footer";
+
+    grid-template-columns:220px 1fr;
+    grid-template-rows:100px 50px 1fr 60px;
+    height:100vh;
+}
+
+/* HEADER */
+header{
+    grid-area:header;
+    background:linear-gradient(to right, #6a11cb, #2575fc);
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+
+/* NAVBAR */
+nav{
+    grid-area:nav;
+    background:#333;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    padding:0;
+}
+
+nav ul li{
+    margin:0 20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* SIDEBAR */
+aside{
+    grid-area:aside;
+    background:#222;
+    color:white;
+    padding:20px;
+}
+
+aside ul{
+    list-style:none;
+    padding:0;
+}
+
+aside ul li{
+    margin-bottom:15px;
+    cursor:pointer;
+}
+
+aside ul li:hover{
+    color:#00ffff;
+}
+
+/* MAIN CONTENT */
+main{
+    grid-area:main;
+    padding:20px;
+    background:#f4f4f4;
+    line-height:1.6;
+}
+
+main h2{
+    color:#333;
+}
+
+/* FOOTER */
+footer{
+    grid-area:footer;
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+/* ========================= */
+/* 📱 RESPONSIVE DESIGN */
+/* ========================= */
+
+@media (max-width: 768px){
+
+    .container{
+        grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "aside"
+        "footer";
+
+        grid-template-columns:1fr;
+        grid-template-rows:80px 50px auto auto 60px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    nav ul li{
+        margin:10px 0;
+    }
+
+    aside{
+        text-align:center;
+    }
+
+    main img{
+        display:block;
+        margin:0 auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>My Creative Web Page</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<aside>
+    <h3>Sidebar</h3>
+    <ul>
+        <li>👤 Profile</li>
+        <li>📖 Academics</li>
+        <li>📝 Assignments</li>
+        <li>🎓 Exams</li>
+    </ul>
+</aside>
+
+<main>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/SKI-Coimbatore-Logo.webp" alt="SKCET Logo" width="100">
+
+    <h2>Welcome to Sri Krishna College of Engineering and Technology</h2>
+
+    <p>
+        Sri Krishna College of Engineering & Technology is a private technical institution affiliated to Anna University based in Coimbatore.
+    </p>
+
+    <h3>Why is SKCET a Tier 1 college?</h3>
+    <ul>
+        <li>Strong academic performance</li>
+        <li>Reputable institution</li>
+        <li>Excellent accreditations (NBA Tier 1, NAAC A++)</li>
+    </ul>
+</main>
+
+<footer>
+    <p>© 2026 Creative Page | Designed by Student</p>
+</footer>
+
+</div>
+
+</body>
+</html>
